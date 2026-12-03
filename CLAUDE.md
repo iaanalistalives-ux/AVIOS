@@ -25,8 +25,10 @@ Según las entradas por el portal de los últimos 30 días al 21/10/2026: 2 pers
 - A Sistemas: `avios_puede_subir` es la pieza que reemplazan con su seguridad.
 
 ## Pendientes vistos al escribir esto (21/10/2026)
-- El visor dice "súbelos desde + Subir arte", pero no hay ese botón (se entra a la carga desde el portal).
 - Comentario obsoleto en `index.html` que menciona un Apps Script y `artes_carga.html` (no existe).
 
 ## Botones por persona (desde el 02/12/2026)
 Bloque `lives-botones` (id `lsBotJs`) en `subir_arte.html`, `index.html`; cada pantalla declara sus botones en `window.LS_BOT`. Códigos `AVI-` en `registra_herramientas` (modo `boton`); quién los tiene, en `bot_permisos`; puerta `bot_api`. Se manejan en el Administrador de usuarios. Mientras `libre_hoy` sea verdadero solo anotan el uso, no bloquean. Es candado de pantalla: lo que guarda conserva además su permiso. Si se cambia el texto, id u `onclick` de un botón, revisar su selector.
+
+## Subir desde la consulta (desde el 03/12/2026)
+La consulta (`index.html`) lleva el botón «+ Subir arte» (bloque `lives-subir`, id `lsSubJs`), que abre `subir_arte.html` en una ventana dentro de la misma página; al cerrar se vuelve a leer. Solo lo ve quien tiene el permiso real (`avios_puede_subir`), que se prende en el Administrador de usuarios; la base igual rechaza a los demás. `subir_arte.html` avisa con `lsTrabajoPendiente` si hay algo sin guardar o subiendo, y conserva su link directo.
